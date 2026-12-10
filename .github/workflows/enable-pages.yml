@@ -1,0 +1,34 @@
+name: Enable GitHub Pages
+
+# Turns on Pages for the main branch root. The site itself is plain
+# HTML and CSS; this workflow only calls the Pages API once.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/enable-pages.yml
+
+permissions:
+  contents: read
+  pages: write
+
+jobs:
+  enable:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish from the main branch root
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if gh api "repos/${GITHUB_REPOSITORY}/pages" >/dev/null 2>&1; then
+            gh api --method PUT "repos/${GITHUB_REPOSITORY}/pages" \
+              -f "source[branch]=main" \
+              -f "source[path]=/"
+          else
+            gh api --method POST "repos/${GITHUB_REPOSITORY}/pages" \
+              -f "source[branch]=main" \
+              -f "source[path]=/"
+          fi
+          gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '{status:.status,html_url:.html_url,branch:.source.branch,path:.source.path}'
