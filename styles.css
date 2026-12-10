@@ -269,9 +269,16 @@ h2 {
 
 .plan dd { margin: 0; font-weight: 700; }
 
+.pay-btn {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.pay-note,
 .note {
-  margin: 1rem 0 0;
+  margin: 0.9rem 0 0;
   color: var(--muted);
+  font-size: 1.02rem;
 }
 
 .samples p { max-width: 40rem; }
